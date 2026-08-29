@@ -44,6 +44,10 @@ interesting part was the process design, not just the tool.
 - [Department Outreach Request System](case-studies/department-outreach-request-system.md):
   replaced an informal, ungoverned outreach process with a governed intake,
   automated routing, and department-level reporting
+- [Navigate 360 Intake Reporting & Consolidated Outreach](case-studies/navigate360-intake-reporting.md):
+  replaced a per-question email flood with one consolidated message per
+  student, backed by an R/Power BI reporting pipeline departments use for
+  their own follow-up outreach
 
 ## Toolbox
 
