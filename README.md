@@ -25,16 +25,15 @@ decisions leadership can actually act on.
 
 ## How I work
 
-- A good intake form is the cheapest governance you'll ever buy — most of the
-  automation above exists because someone needed one structured place to ask
-  for something, instead of five inboxes.
-- Manual checkpoints aren't automation gaps. My outreach system stops short of
-  auto-sending campaigns on purpose, so a person can catch duplicate or
-  overlapping requests before students see them.
-- If I have to re-run a report by hand every month, it isn't finished — it
-  should be a dashboard, or a documented process someone else can run.
-- A statistic is only useful once someone downstream can act on it. I'd
-  rather hand leadership one chart they'll use than five they won't.
+- I like turning a messy, manual process into something people can actually
+  rely on — whether that's a class project or a live system a whole
+  department uses today.
+- Good structure removes friction for everyone. A clear intake form or a
+  clean dataset means people spend less time hunting for information and
+  more time acting on it.
+- Statistics stuck with me because finding the pattern underneath a pile of
+  data is genuinely satisfying — that same curiosity is what got me building
+  the systems above.
 
 ## Case studies 📊
 
