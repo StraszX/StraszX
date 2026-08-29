@@ -57,6 +57,76 @@ owns each one, and used R to generate an Excel report per department. Some
 departments still prefer these today — they pull the raw data straight into
 visuals they've already built for themselves.
 
+A simplified version of that department-grouping logic looked something like
+this:
+
+```r
+library(dplyr)
+library(tidyr)
+library(readxl)
+
+# One row per student, one 1/0 column per resource (R001...R020)
+responses <- read_excel("navigate360_limited_report.xlsx")
+
+# Which department(s) own each resource -- a resource can map to more than one
+resource_map <- read_excel("resource_department_mapping.xlsx")
+
+# Contact + academic info, joined in separately from the limited report
+student_info <- read_excel("student_contact_academic.xlsx")
+
+department_report <- responses |>
+  pivot_longer(
+    cols = starts_with("R0"),
+    names_to = "ResourceID",
+    values_to = "Requested"
+  ) |>
+  filter(Requested == 1) |>
+  inner_join(resource_map, by = "ResourceID") |>
+  inner_join(student_info, by = c("StudentID", "StudentEmail")) |>
+  arrange(DepartmentID, StudentName)
+
+# One workbook per department, ready to hand off or drop into Power BI
+department_report |>
+  group_by(DepartmentID) |>
+  group_walk(~ writexl::write_xlsx(.x, paste0("reports/", .y$DepartmentID, "_weekly.xlsx")))
+```
+
+Each department's sheet is laid out with the resource questions first — marked
+`YES` and highlighted green when a student answered that question, blank
+otherwise — followed by the student's contact info, so a department can scan
+straight across a row and act on it. The color itself was chosen and checked
+for accessibility (contrast, not just color alone) using an R package for
+styled Excel output:
+
+```r
+library(openxlsx)
+
+wb <- createWorkbook()
+addWorksheet(wb, "Weekly Report")
+
+# Accessible fill/text pairing -- checked for contrast, and paired with the
+# "YES" text itself so the flag doesn't rely on color alone
+yes_style <- createStyle(
+  fgFill = "#C6E9C6",
+  fontColour = "#1B5E20",
+  textDecoration = "bold",
+  halign = "center"
+)
+
+writeData(wb, "Weekly Report", department_report)
+
+for (col in resource_columns) {
+  conditionalFormatting(
+    wb, "Weekly Report",
+    cols = col, rows = 2:(nrow(department_report) + 1),
+    rule = '=="YES"',
+    style = yes_style
+  )
+}
+
+saveWorkbook(wb, "reports/weekly_report.xlsx", overwrite = TRUE)
+```
+
 **Now: Power BI with a department/question mapping.** Because Navigate 360
 itself can't slice reporting by department, I moved this into Power BI,
 backed by a mapping table that does two things: routes each of the 20
@@ -67,6 +137,95 @@ department sees which slice of the report.
 dashboard with a dropdown to select a student — set up like a profile page —
 so they can see exactly what that student needs and do any additional,
 targeted outreach themselves.
+
+## Workflow
+
+```
+              Navigate 360 intake survey
+           (student selects resources across
+                    20 questions)
+                        |
+        +----------------+-----------------+
+        |                                   |
+        v                                   v
+  Power Automate                    R: pull + join
+  (conditional logic merges          (limited report +
+   selections into ONE email)        contact/academic data)
+        |                                   |
+        v                                   |-- saved weekly (builds a
+  Student gets one                          |   history Navigate 360
+  consolidated email                        |   doesn't keep) and used for
+  (not one per resource)                    |   correlation/association
+                                             |   analysis on selections
+                                             v
+                              +-------------+--------------+
+                              |                             |
+                              v                             v
+                    Weekly Excel reports           Power BI
+                    (still used by some       (dept/question mapping table)
+                     departments)                           |
+                                                              v
+                                                   Department self-service
+                                                   dashboard (per-student
+                                                   dropdown -> own outreach)
+```
+
+### Zooming in: the Power Automate flow itself
+
+Each row the flow reads in looks like `Student Name | Student Email | R001 |
+R002 | ... | R020`, where each resource column is a `1` (requested) or `0`
+(not requested). From there:
+
+```
+                Trigger: new/updated row
+        (student name, student email, then R001-R020
+              as 1 = requested, 0 = not requested)
+                          |
+                          v
+                Initialize variable
+                 EmailBody = ""
+                          |
+                          v
+              +---------------------------+
+              |  Condition: R001 = 1 ?     |
+              +---------------------------+
+               Yes |                 | No
+                   v                 v
+        Append R001's HTML      (do nothing --
+        block to EmailBody       fall through to
+                   |              next condition)
+                   +--------+--------+
+                            |
+                            v
+              (repeat one Condition + Append
+               step per resource, R002...R020)
+                            |
+                            v
+                 Compose final HTML email
+              (EmailBody dropped into the
+                   email template)
+                            |
+                            v
+              +---------------------------+
+              |  Condition: EmailBody      |
+              |  is empty?                 |
+              +---------------------------+
+               Yes |                 | No
+                   v                 v
+        (skip -- no resources    Send an email (V2)
+         requested, don't         To: student email
+         send an email)
+```
+
+## What the dashboard shows
+
+- A **poll chart** — a bar graph of all 20 resource questions, showing how
+  many students requested each one
+- A **total students reached** figure, tracking overall reach across the
+  whole intake
+- A **weekly outreach trend**, showing total students reached broken out by
+  week
+- A **department breakdown**, showing total students reached per department
 
 ## Why it works
 
