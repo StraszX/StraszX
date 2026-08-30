@@ -47,6 +47,10 @@ interesting part was the process design, not just the tool.
 - [Department Outreach Request System](case-studies/department-outreach-request-system.md):
   replaced an informal, ungoverned outreach process with a governed intake,
   automated routing, and department-level reporting
+- [Application Status Tracker (VBA / Excel)](case-studies/application-status-tracker.md):
+  one of my first projects — a searchable, menu-driven Excel tracker that let
+  admissions staff tell a student exactly what was missing before it became
+  a registration problem
 
 ## Toolbox
 
