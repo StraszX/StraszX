@@ -3,7 +3,7 @@
 ## Executive summary
 
 Applicants to an admissions office were getting denied or flagged incomplete
-for avoidable reasons — a skipped selection, a forgotten upload — and had to
+for avoidable reasons (a skipped selection, a forgotten upload) and had to
 resubmit. When one of them called in to ask what was going on, admissions
 staff had no fast way to see where their application actually stood or what
 specifically was missing, so the answer was usually just "it's still
@@ -17,9 +17,9 @@ also the one that got me hooked on working with data in the first place.
 
 ## The problem
 
-- Applications were being denied or held up for avoidable reasons — a
-  missed selection or a missing upload — and applicants often didn't find
-  out until it was already a problem
+- Applications were being denied or held up for avoidable reasons (a missed
+  selection or a missing upload), and applicants often didn't find out until
+  it was already a problem
 - When a student called to check their status, admissions staff had no
   quick way to find their record or see where the application actually
   stood
@@ -37,10 +37,10 @@ full list of applicants while someone was on the phone.
 
 **A menu for updates.** Rather than having staff edit spreadsheet cells by
 hand, a menu built into the tool let them enter or update an applicant's
-status — a smaller surface for mistakes than editing raw rows directly.
+status: a smaller surface for mistakes than editing raw rows directly.
 
 **Two ways to work.** Staff could update a student's row directly once
-they'd found it through search, or go through the menu — whichever fit how
+they'd found it through search, or go through the menu, whichever fit how
 they were already working that day.
 
 ## Workflow
@@ -94,7 +94,7 @@ actually resolves something, instead of ending with "it's still processing."
 
 **Catching it early beats finding out at registration.** A student who
 hears what's missing while there's still time to fix it can register right
-on schedule — instead of finding out only when registration itself is what
+on schedule, instead of finding out only when registration itself is what
 stops them.
 
 **A guided menu builds confidence in the data.** Updating through a menu

@@ -9,7 +9,7 @@ question, so a student flagged for several kinds of support in one
 submission could end up with as many as 20 separate emails at once.
 
 Instead, I built a Power Automate flow with conditional logic that
-consolidates every resource a student selected into one unique email — and a
+consolidates every resource a student selected into one unique email, and a
 reporting pipeline behind it, joining survey responses with contact and
 academic data in R and reporting it out through Power BI, so departments can
 also see and follow up with the students who need them.
@@ -22,7 +22,7 @@ also see and follow up with the students who need them.
 - Navigate 360 has limited flexibility for building department-specific
   views or reports natively
 - 20 questions span many different kinds of support, so no single department
-  owns the data — each question needed to be routed to whoever actually
+  owns the data: each question needed to be routed to whoever actually
   handles that kind of request
 
 ## What I built
@@ -32,7 +32,7 @@ also see and follow up with the students who need them.
 fairly involved set of conditional logic: it takes every resource a student
 selected and merges them into one unique, HTML-based email instead of
 sending one per resource. HTML also gave better accessibility and a more
-professional look than the Word mail-merge approach I'd used before it — and
+professional look than the Word mail-merge approach I'd used before it, and
 critically, it's much easier for departments to update when they want to
 change their own messaging, whereas editing the old Word mail-merge
 templates directly risked breaking them outright.
@@ -40,13 +40,13 @@ templates directly risked breaking them outright.
 **Data pull & join (R).** To drive both the emails and the reporting, I pull
 a limited report containing only student name, ID, and email per question,
 and join that in RStudio against a separate table of student contact and
-academic information — enough to make each response usable without carrying
+academic information, enough to make each response usable without carrying
 more student data through the pipeline than necessary.
 
 **Statistical analysis (R).** Beyond the join, I used the same dataset to
 look for patterns: checking for correlation between the resources a student
 requests and their academic data (like GPA), and running association
-analysis on the resource selections themselves — if a student selects one
+analysis on the resource selections themselves: if a student selects one
 resource, how much more likely are they to also select another. That tells
 departments which resources tend to show up together, not just how many
 requests each one gets.
@@ -54,7 +54,7 @@ requests each one gets.
 **First iteration: weekly Excel reports.** Early on, I queried the limited
 report weekly in RStudio, sorted the 20 questions into the department that
 owns each one, and used R to generate an Excel report per department. Some
-departments still prefer these today — they pull the raw data straight into
+departments still prefer these today: they pull the raw data straight into
 visuals they've already built for themselves.
 
 A simplified version of that department-grouping logic looked something like
@@ -91,9 +91,10 @@ department_report |>
   group_walk(~ writexl::write_xlsx(.x, paste0("reports/", .y$DepartmentID, "_weekly.xlsx")))
 ```
 
-Each department's sheet is laid out with the resource questions first — marked
-`YES` and highlighted green when a student answered that question, blank
-otherwise — followed by the student's contact info, so a department can scan
+Each department's sheet is laid out with the resource questions first,
+marked `YES` and highlighted green when a student answered that question,
+blank otherwise, followed by the student's contact info, so a department can
+scan
 straight across a row and act on it. The color itself was chosen and checked
 for accessibility (contrast, not just color alone) using an R package for
 styled Excel output:
@@ -134,7 +135,7 @@ questions to the department responsible for it, and controls which
 department sees which slice of the report.
 
 **Self-service outreach.** Each department also gets its own view into the
-dashboard with a dropdown to select a student — set up like a profile page —
+dashboard with a dropdown to select a student, set up like a profile page,
 so they can see exactly what that student needs and do any additional,
 targeted outreach themselves.
 
@@ -219,7 +220,7 @@ R002 | ... | R020`, where each resource column is a `1` (requested) or `0`
 
 ## What the dashboard shows
 
-- A **poll chart** — a bar graph of all 20 resource questions, showing how
+- A **poll chart**, a bar graph of all 20 resource questions, showing how
   many students requested each one
 - A **total students reached** figure, tracking overall reach across the
   whole intake
@@ -238,7 +239,7 @@ with the resources they signed up for in the first place.
 **Meeting departments partway.** HTML email through Power Automate is far
 easier for departments to keep current than the mail-merge templates that
 came before it, and some teams still prefer working from raw Excel exports
-over Power BI — this doesn't force everyone onto the same tool before it'll
+over Power BI. This doesn't force everyone onto the same tool before it'll
 give them anything.
 
 **Self-service reporting scales better than centralized outreach.** Handing
@@ -253,7 +254,7 @@ a student updates their answers.
 
 **Understanding what goes together helps departments plan, not just react.**
 Correlation and association analysis on top of the reporting means
-departments aren't only seeing volume — they can see which needs tend to
+departments aren't only seeing volume: they can see which needs tend to
 co-occur and prepare for that combination ahead of time.
 
 ## Technologies
